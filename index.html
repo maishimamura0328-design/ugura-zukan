@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -101,9 +100,10 @@
           <img
             id="cover-mascot-img"
             src="./1000069382.png"
+            data-alt="./名称未設定のアートワーク.png"
             alt="UGURA Top Illustration"
             class="w-full h-full object-contain drop-shadow-md rounded-2xl"
-            onerror="this.classList.add('hidden'); document.getElementById('cover-upload-box').classList.remove('hidden');"
+            onerror="if(this.dataset.alt){const n=this.dataset.alt;this.dataset.alt='';this.src=n;}else{this.classList.add('hidden');document.getElementById('cover-upload-box').classList.remove('hidden');}"
           >
           <div id="cover-upload-box" class="hidden w-full h-full border-2 border-dashed border-uguraBlack/60 bg-black/5 rounded-2xl flex flex-col items-center justify-center p-4 gap-2">
             <span class="text-2xl">🖼️</span>
@@ -386,6 +386,7 @@
       {
         id: 0, no: '000', status: 'active', name: 'HEYHEY',
         image: './1000069383.png',
+        altImage: './名称未設定のアートワーク (7).png',
         djName: 'HEYHEY Studio',
         genre: 'ALL GENRE',
         passcodes: ['1229', 'HEYHEY', '0000', 'STUDIO'],
@@ -394,6 +395,7 @@
       {
         id: 1, no: '01', status: 'active', name: 'DUB LOVE X',
         image: './1000069384.png',
+        altImage: './名称未設定のアートワーク (8).png',
         djName: 'DJ #01',
         genre: 'HIP HOP / DUB / WORLD MUSIC',
         passcodes: ['4000'],
@@ -402,6 +404,7 @@
       {
         id: 2, no: '02', status: 'active', name: 'NANAE',
         image: './1000069385.png',
+        altImage: './名称未設定のアートワーク (9).png',
         djName: 'DJ #02',
         genre: 'HOUSE / TECHNO / HIPHOP / SOUL / JAZZ',
         passcodes: ['7777'],
@@ -410,6 +413,7 @@
       {
         id: 3, no: '03', status: 'active', name: 'CHINYO',
         image: './1000069386.png',
+        altImage: './名称未設定のアートワーク (10).png',
         djName: 'DJ #03',
         genre: 'INDIE / ALTERNATIVE ROCK / R&B / AMBIENT / NEW AGE',
         passcodes: ['0003', 'CHINYO'],
@@ -418,6 +422,7 @@
       {
         id: 4, no: '04', status: 'active', name: 'YANUMOS',
         image: './1000069387.png',
+        altImage: './名称未設定のアートワーク (11).png',
         djName: 'DJ #04',
         genre: 'DISCO / CHICAGO HOUSE',
         passcodes: ['0419'],
@@ -426,6 +431,7 @@
       {
         id: 5, no: '05', status: 'active', name: 'AKUTSU',
         image: './1000069388.png',
+        altImage: './名称未設定のアートワーク (12).png',
         djName: 'DJ #05',
         genre: 'DANCE MUSIC',
         passcodes: ['0531'],
@@ -434,6 +440,7 @@
       {
         id: 6, no: '06', status: 'active', name: '幽体離態',
         image: './1000069389.png',
+        altImage: './名称未設定のアートワーク (13).png',
         djName: 'DJ #06',
         genre: 'POPS / PSYCHEDELIC / ACID FOLK',
         passcodes: ['0224'],
@@ -547,7 +554,7 @@
               <span class="w-2 h-2 rounded-full bg-uguraRed"></span>
             </div>
             <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center my-auto">
-              <img src="${item.image}" alt="${item.name}" class="w-full h-full object-contain" onerror="this.outerHTML = createUguraSVG(${item.id}, false)">
+              <img src="${item.image}" data-alt="${item.altImage || ''}" alt="${item.name}" class="w-full h-full object-contain" onerror="if(this.dataset.alt){const n=this.dataset.alt;this.dataset.alt='';this.src=n;}else{this.outerHTML = createUguraSVG(${item.id}, false)}">
             </div>
             <div class="w-full">
               <div class="text-[11px] font-black text-uguraBlack truncate">${item.name}</div>
@@ -589,7 +596,7 @@
       if (isUnlocked) {
         document.getElementById('modal-status-tag').textContent = 'CAPTURED / 記録完了';
         document.getElementById('modal-art-frame').className = 'w-full aspect-square max-h-56 mx-auto bg-white border-2 border-uguraBlack rounded-xl flex items-center justify-center p-3 relative overflow-hidden';
-        document.getElementById('modal-svg-slot').innerHTML = `<img src="${specimen.image}" alt="${specimen.name}" class="w-full h-full object-contain" onerror="this.outerHTML = createUguraSVG(${specimen.id}, false)">`;
+        document.getElementById('modal-svg-slot').innerHTML = `<img src="${specimen.image}" data-alt="${specimen.altImage || ''}" alt="${specimen.name}" class="w-full h-full object-contain" onerror="if(this.dataset.alt){const n=this.dataset.alt;this.dataset.alt='';this.src=n;}else{this.outerHTML = createUguraSVG(${specimen.id}, false)}">`;
 
         document.getElementById('modal-locked-view').classList.add('hidden');
         document.getElementById('modal-unlocked-view').classList.remove('hidden');
@@ -764,4 +771,3 @@
   </script>
 </body>
 </html>
-```
