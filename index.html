@@ -103,7 +103,7 @@
     </div>
 
     <div class="space-y-3 pb-2">
-      <button id="start-btn" class="w-full bg-uguraRed hover:bg-[#c80010] active:translate-y-0.5 text-white font-black py-4 px-6 rounded-xl border-2 border-uguraBlack shadow-[4px_4px_0px_#111111] transition-all flex flex-col items-center justify-center cursor-pointer">
+      <button id="start-btn" type="button" class="w-full bg-uguraRed hover:bg-[#c80010] active:translate-y-0.5 text-white font-black py-4 px-6 rounded-xl border-2 border-uguraBlack shadow-[4px_4px_0px_#111111] transition-all flex flex-col items-center justify-center cursor-pointer">
         <span class="text-base sm:text-lg tracking-wider uppercase">START RESEARCH</span>
         <span class="text-xs font-bold opacity-95 mt-0.5">見習い研究員として調査を開始する</span>
       </button>
@@ -114,7 +114,7 @@
   <main id="main-screen" class="hidden w-full max-w-md min-h-screen flex-col pb-12">
     <header class="sticky top-0 z-30 bg-[#787878]/95 backdrop-blur-md border-b-2 border-uguraBlack px-4 py-3 shadow-md">
       <div class="flex items-center justify-between gap-2">
-        <button id="back-to-cover-btn" class="text-left group cursor-pointer">
+        <button id="back-to-cover-btn" type="button" class="text-left group cursor-pointer">
           <div class="font-serifDisplay font-black text-xl leading-none text-uguraBlack group-hover:text-white transition-colors">UGURA ZUKAN</div>
           <div class="text-[9px] font-bold tracking-widest uppercase text-uguraBlack/80 mt-0.5">HEYHEY LAB • SECTOR 1229</div>
         </button>
@@ -138,7 +138,7 @@
             <div id="rank-jp" class="text-xs font-bold text-uguraBlack/90 truncate">見習い研究員（調査開始！）</div>
           </div>
         </div>
-        <button id="open-cert-btn" class="hidden shrink-0 bg-uguraRed text-white text-[11px] font-black px-3 py-1.5 rounded-md border border-uguraBlack badge-glow cursor-pointer">認定証を表示</button>
+        <button id="open-cert-btn" type="button" class="hidden shrink-0 bg-uguraRed text-white text-[11px] font-black px-3 py-1.5 rounded-md border border-uguraBlack badge-glow cursor-pointer">認定証を表示</button>
       </div>
     </header>
 
@@ -174,8 +174,8 @@
             <li><strong>No.06 (幽体離態):</strong> <span class="text-uguraRed font-bold">0224</span></li>
           </ul>
           <div class="flex gap-2 pt-1">
-            <button id="demo-unlock-all-btn" class="flex-1 bg-uguraBlack text-white text-[11px] font-bold py-2 px-3 rounded-lg cursor-pointer">全7体を一括テスト解放</button>
-            <button id="reset-progress-btn" class="bg-white text-uguraBlack border border-uguraBlack text-[11px] font-bold py-2 px-3 rounded-lg cursor-pointer">データリセット</button>
+            <button id="demo-unlock-all-btn" type="button" class="flex-1 bg-uguraBlack text-white text-[11px] font-bold py-2 px-3 rounded-lg cursor-pointer">全7体を一括テスト解放</button>
+            <button id="reset-progress-btn" type="button" class="bg-white text-uguraBlack border border-uguraBlack text-[11px] font-bold py-2 px-3 rounded-lg cursor-pointer">データリセット</button>
           </div>
         </div>
       </details>
@@ -189,7 +189,7 @@
           <span id="modal-no" class="font-mono text-xs font-black bg-uguraRed px-2 py-0.5 rounded">NO.01</span>
           <span id="modal-status-tag" class="text-[11px] font-bold tracking-wider uppercase text-gray-300">UNIDENTIFIED</span>
         </div>
-        <button id="close-modal-btn" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/10 text-white font-bold cursor-pointer">✕</button>
+        <button id="close-modal-btn" type="button" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/10 text-white font-bold cursor-pointer">✕</button>
       </div>
       <div class="p-5">
         <div class="w-full aspect-square max-h-56 mx-auto bg-white border-2 border-uguraBlack rounded-xl flex items-center justify-center p-3 overflow-hidden">
@@ -245,7 +245,7 @@
             <li>スペシャル補給ドリンク 1杯サービス</li>
           </ul>
         </div>
-        <button id="close-cert-btn" class="w-full bg-uguraBlack text-white font-black py-3 rounded-xl text-xs tracking-widest uppercase cursor-pointer">CLOSE / 図鑑に戻る</button>
+        <button id="close-cert-btn" type="button" class="w-full bg-uguraBlack text-white font-black py-3 rounded-xl text-xs tracking-widest uppercase cursor-pointer">CLOSE / 図鑑に戻る</button>
       </div>
     </div>
   </div>
@@ -336,19 +336,39 @@
         passcodes: ['0224'],
         bio: '圧倒的に頭がいいウグラ。好きな数字は実家のカギの暗証番号らしい。でも実家はもう無いから探しても無駄だってさ！'
       },
-      ...Array.from({ length: 9 }, (_, idx) => ({ id: idx + 7, no: String(idx + 7).padStart(2, '0'), status: 'coming_soon', name: '未確認反応' }))
+      ...Array.from({ length: 9 }, (_, idx) => {
+        const num = idx + 7;
+        return {
+          id: num,
+          no: String(num).padStart(2, '0'),
+          status: 'coming_soon',
+          name: '未確認反応'
+        };
+      })
     ];
 
-    const STORAGE_KEY = 'ugura_zukan_unlocked_v2';
+    const STORAGE_KEY = 'ugura_zukan_unlocked_v4';
     let unlockedIds = [];
     let currentSelectedSpecimen = null;
 
     function loadProgress() {
-      try { unlockedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { unlockedIds = []; }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) {
+          unlockedIds = parsed.filter((id) => Number.isInteger(id) && id >= 0 && id <= 6);
+        } else {
+          unlockedIds = [];
+        }
+      } catch (e) {
+        unlockedIds = [];
+      }
     }
+
     function saveProgress() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(unlockedIds)); } catch (e) {}
     }
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
@@ -490,10 +510,18 @@
         document.getElementById('cert-modal').classList.remove('flex');
       });
       document.getElementById('demo-unlock-all-btn').addEventListener('click', () => {
-        unlockedIds = [0, 1, 2, 3, 4, 5, 6]; saveProgress(); updateHeaderAndRank(); renderGrid();
+        unlockedIds = [0, 1, 2, 3, 4, 5, 6];
+        saveProgress();
+        updateHeaderAndRank();
+        renderGrid();
+        showToast('全7体を一括解放しました！');
       });
       document.getElementById('reset-progress-btn').addEventListener('click', () => {
-        unlockedIds = []; saveProgress(); updateHeaderAndRank(); renderGrid();
+        unlockedIds = [];
+        saveProgress();
+        updateHeaderAndRank();
+        renderGrid();
+        showToast('データをリセットしました！');
       });
     });
   </script>
