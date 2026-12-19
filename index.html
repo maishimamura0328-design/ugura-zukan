@@ -1,0 +1,447 @@
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>UGURA ZUKAN — UNDERGROUND MOGURA RESEARCH PROJECT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/geosanslight" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/cooper-black" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            k50: '#808080',
+            k50dark: '#6e6e6e',
+            k50light: '#949494',
+            uguraRed: '#E60012',
+            uguraBlack: '#111111',
+          },
+          fontFamily: {
+            serifDisplay: ['"GeosansLight"', '"Playfair Display"', 'sans-serif'],
+            cooperBlack: ['"Cooper Black"', '"Playfair Display"', 'serif'],
+            sansUi: ['"GeosansLight"', '"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #808080;
+      color: #111111;
+      font-family: 'GeosansLight', 'Inter', 'Noto Sans JP', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    @keyframes sparkPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
+      50% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+    }
+    .spark-anim {
+      transform-origin: center bottom;
+      animation: sparkPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes capturePop {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .capture-pop {
+      animation: capturePop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes badgeGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(230, 0, 18, 0.45); }
+      50% { box-shadow: 0 0 18px 2px rgba(230, 0, 18, 0.7); }
+    }
+    .badge-glow {
+      animation: badgeGlow 2.4s infinite;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #737373; }
+    ::-webkit-scrollbar-thumb { background: #111111; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center selection:bg-uguraRed selection:text-white">
+
+  <section id="cover-screen" class="w-full max-w-md min-h-screen flex flex-col justify-between p-5 sm:p-7 transition-opacity duration-300">
+    <div class="flex items-center justify-between border-b border-uguraBlack/30 pb-3">
+      <span class="text-[11px] font-bold tracking-widest uppercase bg-uguraBlack text-white px-2.5 py-1 rounded">
+        DEC 29 @ HEYHEY STUDIO
+      </span>
+      <span class="text-[11px] font-bold tracking-wider uppercase text-uguraBlack">
+        PHASE 01 / 15 SPECIES
+      </span>
+    </div>
+
+    <div class="my-auto py-4 flex flex-col items-center">
+      <div class="w-full bg-[#8a8a8a] border-2 border-uguraBlack rounded-2xl p-6 sm:p-8 shadow-[6px_6px_0px_#111111] flex flex-col items-center text-center relative">
+        <div class="inline-flex items-center gap-1.5 bg-white border border-uguraBlack px-3 py-1 rounded-full mb-4 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-uguraRed animate-ping"></span>
+          <span class="text-[11px] font-black tracking-wider uppercase text-uguraBlack">TRAINEE RECRUITMENT</span>
+          <span class="text-[11px] font-bold text-uguraBlack/80 border-l border-uguraBlack/30 pl-1.5">見習い研究員 募集中</span>
+        </div>
+
+        <div id="cover-mascot-container" class="w-52 h-52 sm:w-56 sm:h-56 my-0 -mb-6 flex flex-col items-center justify-center relative z-10">
+          <img
+            id="cover-mascot-img"
+            src="./1000069382.png"
+            alt="UGURA Top Illustration"
+            class="w-full h-full object-contain drop-shadow-md rounded-2xl"
+            onerror="this.classList.add('hidden'); document.getElementById('cover-upload-box').classList.remove('hidden');"
+          >
+          <div id="cover-upload-box" class="hidden w-full h-full border-2 border-dashed border-uguraBlack/60 bg-black/5 rounded-2xl flex flex-col items-center justify-center p-4 gap-2">
+            <span class="text-2xl">🖼️</span>
+            <p class="text-[11px] font-bold text-uguraBlack/80 leading-tight">プレビュー用：画像を選択</p>
+            <label for="cover-img-input" class="bg-uguraBlack text-white text-[10px] font-bold px-3 py-1.5 rounded-lg cursor-pointer hover:bg-black/80">画像を選択</label>
+            <input type="file" id="cover-img-input" accept="image/*" class="hidden">
+          </div>
+        </div>
+
+        <div class="w-full flex flex-col items-center justify-center -mt-4 -mb-10 relative z-0">
+          <img
+            id="cover-logo-img"
+            src="./1000069390.png"
+            alt="UGURA ZUKAN"
+            class="w-60 sm:w-64 h-auto object-contain drop-shadow-md rounded-xl"
+            onerror="this.classList.add('hidden'); document.getElementById('cover-logo-fallback').classList.remove('hidden');"
+          >
+          <div id="cover-logo-fallback" class="hidden flex flex-col items-center gap-1.5">
+            <h1 class="font-cooperBlack font-black text-4xl sm:text-[42px] leading-none tracking-tight text-uguraBlack">UGURA ZUKAN</h1>
+            <label for="cover-logo-input" class="bg-uguraBlack/80 text-white text-[9px] font-bold px-2.5 py-1 rounded cursor-pointer hover:bg-black">プレビュー用：ロゴ画像を選択</label>
+            <input type="file" id="cover-logo-input" accept="image/*" class="hidden">
+          </div>
+        </div>
+        <p class="text-[10px] sm:text-[11px] font-extrabold tracking-[0.18em] uppercase text-uguraBlack mt-0 relative z-10">
+          UNDERGROUND MOGURA RESEARCH PROJECT
+        </p>
+        <p class="text-xs font-medium text-uguraBlack/90 mt-2 leading-relaxed relative z-10">
+          アンダーグラウンドに潜むモグラ「ウグラ」を集めて調査せよ！<br>
+          全7種の生態コードを集めて<span class="font-bold underline decoration-uguraRed decoration-2">正式研究員認定証</span>を獲得！
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-3 pb-2">
+      <button id="start-btn" class="w-full bg-uguraRed hover:bg-[#c80010] active:translate-y-0.5 text-white font-black py-4 px-6 rounded-xl border-2 border-uguraBlack shadow-[4px_4px_0px_#111111] transition-all flex flex-col items-center justify-center cursor-pointer">
+        <span class="text-base sm:text-lg tracking-wider uppercase">START RESEARCH</span>
+        <span class="text-xs font-bold opacity-95 mt-0.5">見習い研究員として調査を開始する</span>
+      </button>
+      <p class="text-center text-[11px] font-semibold text-uguraBlack/80">※ 調査データは端末に自動保存されます</p>
+    </div>
+  </section>
+
+  <main id="main-screen" class="hidden w-full max-w-md min-h-screen flex-col pb-12">
+    <header class="sticky top-0 z-30 bg-[#787878]/95 backdrop-blur-md border-b-2 border-uguraBlack px-4 py-3 shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <button id="back-to-cover-btn" class="text-left group cursor-pointer">
+          <div class="font-serifDisplay font-black text-xl leading-none text-uguraBlack group-hover:text-white transition-colors">UGURA ZUKAN</div>
+          <div class="text-[9px] font-bold tracking-widest uppercase text-uguraBlack/80 mt-0.5">HEYHEY LAB • SECTOR 1229</div>
+        </button>
+
+        <div class="flex items-center gap-2 bg-uguraBlack text-white px-3 py-1.5 rounded-lg">
+          <div class="text-right">
+            <div class="text-[9px] font-bold tracking-wider text-gray-300 uppercase">PHASE 1</div>
+            <div class="text-sm font-black leading-none">
+              <span id="captured-count" class="text-uguraRed text-base">0</span><span class="text-xs text-gray-300"> / 7</span>
+              <span class="text-[10px] text-gray-400 ml-1">(全16枠)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="rank-banner" class="mt-2.5 bg-white border border-uguraBlack rounded-lg p-2 flex items-center justify-between gap-2 transition-all">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="rank-dot" class="w-2.5 h-2.5 rounded-full bg-uguraBlack shrink-0"></span>
+          <div class="truncate">
+            <div id="rank-en" class="text-[10px] font-black tracking-wider uppercase text-uguraBlack truncate">STATUS: TRAINEE</div>
+            <div id="rank-jp" class="text-xs font-bold text-uguraBlack/90 truncate">見習い研究員（調査開始！）</div>
+          </div>
+        </div>
+        <button id="open-cert-btn" class="hidden shrink-0 bg-uguraRed text-white text-[11px] font-black px-3 py-1.5 rounded-md border border-uguraBlack badge-glow cursor-pointer">認定証を表示</button>
+      </div>
+    </header>
+
+    <div class="px-4 pt-4">
+      <div class="bg-[#8c8c8c] border border-uguraBlack rounded-xl p-3 text-xs flex items-center justify-between gap-3">
+        <div>
+          <span class="font-black uppercase tracking-wider text-[10px] bg-uguraBlack text-white px-1.5 py-0.5 rounded mr-1">MISSION</span>
+          <span class="font-bold text-uguraBlack">DJからパスコードをゲットせよ！</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="px-4 pt-4">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="text-xs font-black tracking-widest uppercase text-uguraBlack">SPECIMEN INDEX (NO.000 — NO.15)</h2>
+        <span class="text-[11px] font-bold text-uguraBlack/80">タップして調査・記録</span>
+      </div>
+      <div id="zukan-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3"></div>
+    </section>
+
+    <section class="px-4 mt-8">
+      <details class="bg-[#737373] border border-uguraBlack/60 rounded-xl overflow-hidden">
+        <summary class="px-4 py-3 text-xs font-bold text-uguraBlack cursor-pointer select-none flex items-center justify-between">
+          <span>🛠 主催者・動作確認用テストヒント（合言葉一覧）</span>
+          <span class="text-[10px] uppercase tracking-wider bg-uguraBlack/15 px-2 py-0.5 rounded">TAP</span>
+        </summary>
+        <div class="px-4 pb-4 pt-1 text-xs text-uguraBlack space-y-2 border-t border-uguraBlack/20">
+          <ul class="space-y-1 font-mono text-[11px] bg-white/80 p-2.5 rounded-lg border border-uguraBlack/30">
+            <li><strong>No.000 (HEYHEY):</strong> <span class="text-uguraRed font-bold">HEYHEY</span> / <span class="text-uguraRed font-bold">0000</span></li>
+            <li><strong>No.01 (DUB LOVE X):</strong> <span class="text-uguraRed font-bold">4000</span></li>
+            <li><strong>No.02 (NANAE):</strong> <span class="text-uguraRed font-bold">7777</span></li>
+            <li><strong>No.03 (CHINYO):</strong> <span class="text-uguraRed font-bold">CHINYO</span> / <span class="text-uguraRed font-bold">0003</span></li>
+            <li><strong>No.04 (YANUMOS):</strong> <span class="text-uguraRed font-bold">0419</span></li>
+            <li><strong>No.05 (AKUTSU):</strong> <span class="text-uguraRed font-bold">0531</span></li>
+            <li><strong>No.06 (幽体離態):</strong> <span class="text-uguraRed font-bold">0224</span></li>
+          </ul>
+          <div class="flex gap-2 pt-1">
+            <button id="demo-unlock-all-btn" class="flex-1 bg-uguraBlack text-white text-[11px] font-bold py-2 px-3 rounded-lg cursor-pointer hover:bg-black/80">全7体を一括テスト解放</button>
+            <button id="reset-progress-btn" class="bg-white text-uguraBlack border border-uguraBlack text-[11px] font-bold py-2 px-3 rounded-lg cursor-pointer hover:bg-gray-100">データリセット</button>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <div id="specimen-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4">
+    <div class="w-full max-w-sm bg-[#8a8a8a] border-2 border-uguraBlack rounded-2xl shadow-[8px_8px_0px_#111111] overflow-hidden capture-pop">
+      <div class="bg-uguraBlack text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="modal-no" class="font-mono text-xs font-black bg-uguraRed px-2 py-0.5 rounded">NO.01</span>
+          <span id="modal-status-tag" class="text-[11px] font-bold tracking-wider uppercase text-gray-300">UNIDENTIFIED</span>
+        </div>
+        <button id="close-modal-btn" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="p-5">
+        <div id="modal-art-frame" class="w-full aspect-square max-h-56 mx-auto bg-[#7a7a7a] border-2 border-uguraBlack rounded-xl flex items-center justify-center p-3 relative overflow-hidden">
+          <div id="modal-svg-slot" class="w-full h-full flex items-center justify-center"></div>
+        </div>
+        <div id="modal-locked-view" class="mt-4 space-y-3">
+          <div class="text-center">
+            <h3 id="modal-locked-name" class="text-lg font-black text-uguraBlack">未確認のディスクモグラ</h3>
+            <p id="modal-hint-text" class="text-xs font-medium text-uguraBlack/90 mt-1 tracking-widest">???????????</p>
+          </div>
+          <form id="passcode-form" class="space-y-2.5">
+            <input type="text" id="passcode-input" autocomplete="off" placeholder="例: 4000" class="w-full bg-white border-2 border-uguraBlack rounded-xl px-3.5 py-3 text-center font-mono font-black text-base uppercase tracking-widest text-uguraBlack focus:outline-none focus:border-uguraRed">
+            <p id="passcode-error" class="hidden text-center text-xs font-black text-white bg-uguraRed py-1.5 px-2 rounded-lg">コードが一致しません。もう一度確認しよう！</p>
+            <button type="submit" class="w-full bg-uguraRed hover:bg-[#c80010] text-white font-black py-3.5 rounded-xl border-2 border-uguraBlack shadow-[3px_3px_0px_#111111] transition-all cursor-pointer text-sm tracking-wider uppercase">UNLOCK SPECIMEN / データを記録する</button>
+          </form>
+        </div>
+        <div id="modal-unlocked-view" class="hidden mt-4 space-y-3">
+          <div class="border-b-2 border-dashed border-uguraBlack pb-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="modal-unlocked-name" class="text-2xl font-black text-uguraBlack tracking-tight">DUB LOVE X</h3>
+              <span id="modal-dj-name" class="text-[11px] font-black bg-uguraBlack text-white px-2.5 py-0.5 rounded shrink-0">DJ: ???</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-black uppercase bg-uguraRed text-white px-1.5 py-0.5 rounded">GENRE</span>
+              <span id="modal-genre" class="text-sm font-black text-uguraBlack">HIP HOP / DUB / WORLD MUSIC</span>
+            </div>
+          </div>
+          <div class="bg-white border-2 border-uguraBlack rounded-xl p-3.5 shadow-[2px_2px_0px_#111111]">
+            <p id="modal-bio" class="text-sm font-bold text-uguraBlack leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+    <div class="w-full max-w-sm bg-white border-4 border-uguraBlack rounded-2xl shadow-[0_0_30px_rgba(230,0,18,0.6)] overflow-hidden capture-pop">
+      <div class="bg-uguraRed text-white px-4 py-3 text-center border-b-2 border-uguraBlack">
+        <div class="text-[10px] font-black tracking-[0.2em] uppercase">PHASE 01 MISSION COMPLETE</div>
+        <h2 class="font-serifDisplay font-black text-2xl tracking-tight mt-0.5">OFFICIAL RESEARCH TEAM</h2>
+      </div>
+      <div class="p-5 text-center space-y-4 bg-[#f4f4f4]">
+        <p class="text-xs font-bold text-uguraBlack leading-relaxed">全7種のUGURA調査を完了し、<span class="text-uguraRed font-black">「正式研究チーム」</span>に認定されました。</p>
+        <div class="w-40 h-40 mx-auto rounded-full bg-[#808080] border-4 border-uguraBlack flex flex-col items-center justify-center p-3">
+          <div class="w-20 h-20" id="cert-badge-svg"></div>
+          <div class="text-[9px] font-black tracking-widest uppercase bg-uguraBlack text-white px-2 py-0.5 rounded-full mt-1">OFFICIAL MEMBER</div>
+        </div>
+        <button id="close-cert-btn" class="w-full bg-uguraBlack text-white font-black py-3 rounded-xl text-xs tracking-widest uppercase cursor-pointer">CLOSE / 図鑑に戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-uguraBlack text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-white/20 whitespace-nowrap"></div>
+
+  <script>
+    function createUguraSVG(variant = 1, isSilhouette = false) {
+      const bodyColor = isSilhouette ? '#222222' : '#F49D1A';
+      const bellyColor = isSilhouette ? '#333333' : '#FCE38A';
+      const noseColor = isSilhouette ? '#222222' : '#E60012';
+      const pawColor = isSilhouette ? '#222222' : '#F9D5A7';
+      const sparkColor = isSilhouette ? '#444444' : '#00C853';
+      return `
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <path d="M97 52 L95 28 L105 28 L103 52 Z" fill="${bodyColor}" stroke="#111" stroke-width="2.5"/>
+          <circle cx="100" cy="26" r="6" fill="${bodyColor}" stroke="#111" stroke-width="2.5"/>
+          <path d="M68 168 C62 135, 66 85, 76 64 C84 50, 116 50, 124 64 C134 85, 138 135, 132 168 Z" fill="${bodyColor}" stroke="#111" stroke-width="2.8"/>
+          <ellipse cx="100" cy="134" rx="23" ry="25" fill="${bellyColor}" stroke="#111" stroke-width="2"/>
+          ${isSilhouette ? `<text x="100" y="138" text-anchor="middle" fill="#E60012" font-family="monospace" font-weight="900" font-size="24">?</text>` : `
+            <ellipse cx="91" cy="76" rx="5.5" ry="7" fill="#FFF" stroke="#111" stroke-width="2"/>
+            <ellipse cx="109" cy="76" rx="5.5" ry="7" fill="#FFF" stroke="#111" stroke-width="2"/>
+            <circle cx="92" cy="76" r="2.2" fill="#111"/><circle cx="108" cy="76" r="2.2" fill="#111"/>
+            <ellipse cx="100" cy="84" rx="5.5" ry="3.8" fill="${noseColor}" stroke="#111" stroke-width="1.8"/>
+          `}
+        </svg>`;
+    }
+
+    const SPECIMENS = [
+      { id: 0, no: '000', status: 'active', name: 'HEYHEY', image: './1000069383.png', djName: 'HEYHEY Studio', genre: 'ALL GENRE', passcodes: ['HEYHEY', '0000', 'STUDIO'], bio: 'HEYHEY Studioの地下に一番最初から棲みついていたオリジナルウグラ。' },
+      { id: 1, no: '01', status: 'active', name: 'DUB LOVE X', image: './1000069384.png', djName: 'DJ #01', genre: 'HIP HOP / DUB / WORLD MUSIC', passcodes: ['4000'], bio: 'モコモコのパーマスタイルで頼れるリーダーウグラ。' },
+      { id: 2, no: '02', status: 'active', name: 'NANAE', image: './1000069385.png', djName: 'DJ #02', genre: 'HOUSE / TECHNO / HIPHOP / SOUL / JAZZ', passcodes: ['7777'], bio: 'ネコ耳が特徴のウグラ。' },
+      { id: 3, no: '03', status: 'active', name: 'CHINYO', image: './1000069386.png', djName: 'DJ #03', genre: 'COMING SOON', passcodes: ['CHINYO', '0003'], bio: '生態メモ準備中。' },
+      { id: 4, no: '04', status: 'active', name: 'YANUMOS', image: './1000069387.png', djName: 'DJ #04', genre: 'DISCO / CHICAGO HOUSE', passcodes: ['0419'], bio: 'のりにのってる若手ウグラ。' },
+      { id: 5, no: '05', status: 'active', name: 'AKUTSU', image: './1000069388.png', djName: 'DJ #05', genre: 'DANCE MUSIC', passcodes: ['0531'], bio: 'スペイン料理好きウグラ。' },
+      { id: 6, no: '06', status: 'active', name: '幽体離態', image: './1000069389.png', djName: 'DJ #06', genre: 'POPS / PSYCHEDELIC / ACID FOLK', passcodes: ['0224'], bio: '圧倒的に頭がいいウグラ。' },
+      ...Array.from({ length: 9 }, (_, idx) => ({ id: idx + 7, no: String(idx + 7).padStart(2, '0'), status: 'coming_soon', name: '未確認反応' }))
+    ];
+
+    const STORAGE_KEY = 'ugura_zukan_unlocked_v1';
+    let unlockedIds = [];
+    let currentSelectedSpecimen = null;
+
+    function loadProgress() {
+      try { unlockedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { unlockedIds = []; }
+    }
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(unlockedIds)); } catch (e) {}
+    }
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function updateHeaderAndRank() {
+      const count = unlockedIds.length;
+      document.getElementById('captured-count').textContent = count;
+      const certBtn = document.getElementById('open-cert-btn');
+      const rankEn = document.getElementById('rank-en');
+      const rankJp = document.getElementById('rank-jp');
+      if (count === 0) {
+        rankEn.textContent = 'STATUS: TRAINEE';
+        rankJp.textContent = '見習い研究員（まずは1体調査しよう！）';
+        certBtn.classList.add('hidden');
+      } else if (count < 7) {
+        rankEn.textContent = 'STATUS: JUNIOR RESEARCHER';
+        rankJp.textContent = `若手研究員（正式チームまであと ${7 - count} 種！）`;
+        certBtn.classList.add('hidden');
+      } else {
+        rankEn.textContent = 'STATUS: OFFICIAL RESEARCHER';
+        rankJp.textContent = '正式研究員認定！認定証を確認できます';
+        certBtn.classList.remove('hidden');
+      }
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('zukan-grid');
+      grid.innerHTML = '';
+      SPECIMENS.forEach((item) => {
+        const isUnlocked = unlockedIds.includes(item.id);
+        const card = document.createElement('button');
+        card.type = 'button';
+        if (item.status === 'coming_soon') {
+          card.className = 'aspect-[4/5] bg-[#767676] border border-dashed border-uguraBlack/50 rounded-xl p-2 flex flex-col items-center justify-between text-center opacity-75 cursor-pointer';
+          card.innerHTML = `<span class="font-mono text-[10px] font-bold">NO.${item.no}</span><div class="text-lg font-mono font-black text-uguraBlack/40">---</div><div class="text-[9px] font-bold">未確認反応</div>`;
+          card.addEventListener('click', () => showToast(`NO.${item.no} は次回アップデートで解放予定です！`));
+        } else if (isUnlocked) {
+          card.className = 'aspect-[4/5] bg-white border-2 border-uguraBlack rounded-xl p-2 flex flex-col items-center justify-between text-center shadow-[3px_3px_0px_#111111] cursor-pointer';
+          card.innerHTML = `<span class="font-mono text-[10px] font-black bg-uguraBlack text-white px-1.5 rounded">NO.${item.no}</span><img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-contain my-auto"><div class="text-[11px] font-black truncate w-full">${item.name}</div>`;
+          card.addEventListener('click', () => openSpecimenModal(item));
+        } else {
+          card.className = 'aspect-[4/5] bg-[#8d8d8d] border-2 border-uguraBlack rounded-xl p-2 flex flex-col items-center justify-between text-center shadow-[2px_2px_0px_#111111] cursor-pointer';
+          card.innerHTML = `<span class="font-mono text-[10px] font-black">NO.${item.no}</span><div class="w-14 h-14 my-auto">${createUguraSVG(item.id, true)}</div><div class="text-[10px] font-black">？？？</div>`;
+          card.addEventListener('click', () => openSpecimenModal(item));
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function openSpecimenModal(specimen) {
+      currentSelectedSpecimen = specimen;
+      const isUnlocked = unlockedIds.includes(specimen.id);
+      const modal = document.getElementById('specimen-modal');
+      document.getElementById('modal-no').textContent = `NO.${specimen.no}`;
+      document.getElementById('passcode-error').classList.add('hidden');
+      document.getElementById('passcode-input').value = '';
+      if (isUnlocked) {
+        document.getElementById('modal-status-tag').textContent = 'CAPTURED / 記録完了';
+        document.getElementById('modal-svg-slot').innerHTML = `<img src="${specimen.image}" alt="${specimen.name}" class="w-full h-full object-contain">`;
+        document.getElementById('modal-locked-view').classList.add('hidden');
+        document.getElementById('modal-unlocked-view').classList.remove('hidden');
+        document.getElementById('modal-unlocked-name').textContent = specimen.name;
+        document.getElementById('modal-dj-name').textContent = specimen.djName;
+        document.getElementById('modal-genre').textContent = specimen.genre;
+        document.getElementById('modal-bio').textContent = specimen.bio;
+      } else {
+        document.getElementById('modal-status-tag').textContent = 'LOCKED / 未調査';
+        document.getElementById('modal-svg-slot').innerHTML = createUguraSVG(specimen.id, true);
+        document.getElementById('modal-locked-view').classList.remove('hidden');
+        document.getElementById('modal-unlocked-view').classList.add('hidden');
+        document.getElementById('modal-locked-name').textContent = `ディスクモグラ NO.${specimen.no}`;
+      }
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress(); updateHeaderAndRank(); renderGrid();
+      document.getElementById('start-btn').addEventListener('click', () => {
+        document.getElementById('cover-screen').classList.add('hidden');
+        document.getElementById('main-screen').classList.remove('hidden');
+        document.getElementById('main-screen').classList.add('flex');
+      });
+      document.getElementById('back-to-cover-btn').addEventListener('click', () => {
+        document.getElementById('main-screen').classList.add('hidden');
+        document.getElementById('main-screen').classList.remove('flex');
+        document.getElementById('cover-screen').classList.remove('hidden');
+      });
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        document.getElementById('specimen-modal').classList.add('hidden');
+        document.getElementById('specimen-modal').classList.remove('flex');
+      });
+      document.getElementById('passcode-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentSelectedSpecimen) return;
+        const val = document.getElementById('passcode-input').value.trim().toUpperCase();
+        if (currentSelectedSpecimen.passcodes.includes(val)) {
+          if (!unlockedIds.includes(currentSelectedSpecimen.id)) { unlockedIds.push(currentSelectedSpecimen.id); saveProgress(); }
+          updateHeaderAndRank(); renderGrid(); openSpecimenModal(currentSelectedSpecimen);
+          showToast(`NO.${currentSelectedSpecimen.no}「${currentSelectedSpecimen.name}」を記録しました！`);
+        } else {
+          document.getElementById('passcode-error').classList.remove('hidden');
+        }
+      });
+      document.getElementById('open-cert-btn').addEventListener('click', () => {
+        document.getElementById('cert-badge-svg').innerHTML = createUguraSVG(1, false);
+        document.getElementById('cert-modal').classList.remove('hidden');
+        document.getElementById('cert-modal').classList.add('flex');
+      });
+      document.getElementById('close-cert-btn').addEventListener('click', () => {
+        document.getElementById('cert-modal').classList.add('hidden');
+        document.getElementById('cert-modal').classList.remove('flex');
+      });
+      document.getElementById('demo-unlock-all-btn').addEventListener('click', () => {
+        unlockedIds = [0, 1, 2, 3, 4, 5, 6]; saveProgress(); updateHeaderAndRank(); renderGrid();
+      });
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        unlockedIds = []; saveProgress(); updateHeaderAndRank(); renderGrid();
+      });
+    });
+  </script>
+</body>
+</html>
+```
