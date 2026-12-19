@@ -132,7 +132,7 @@
 
       <div id="rank-banner" class="mt-2.5 bg-white border border-uguraBlack rounded-lg p-2 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="w-2.5 h-2.5 rounded-full bg-uguraBlack shrink-0"></span>
+          <span id="rank-dot" class="w-2.5 h-2.5 rounded-full bg-uguraBlack shrink-0"></span>
           <div class="truncate">
             <div id="rank-en" class="text-[10px] font-black tracking-wider uppercase text-uguraBlack truncate">STATUS: TRAINEE</div>
             <div id="rank-jp" class="text-xs font-bold text-uguraBlack/90 truncate">見習い研究員（調査開始！）</div>
@@ -165,7 +165,7 @@
         </summary>
         <div class="px-4 pb-4 pt-1 text-xs text-uguraBlack space-y-2 border-t border-uguraBlack/20">
           <ul class="space-y-1 font-mono text-[11px] bg-white/80 p-2.5 rounded-lg border border-uguraBlack/30">
-            <li><strong>No.000 (HEYHEY):</strong> <span class="text-uguraRed font-bold">HEYHEY</span> / <span class="text-uguraRed font-bold">0000</span></li>
+            <li><strong>No.000 (HEYHEY):</strong> <span class="text-uguraRed font-bold">1229</span> / <span class="text-uguraRed font-bold">HEYHEY</span></li>
             <li><strong>No.01 (DUB LOVE X):</strong> <span class="text-uguraRed font-bold">4000</span></li>
             <li><strong>No.02 (NANAE):</strong> <span class="text-uguraRed font-bold">7777</span></li>
             <li><strong>No.03 (CHINYO):</strong> <span class="text-uguraRed font-bold">CHINYO</span> / <span class="text-uguraRed font-bold">0003</span></li>
@@ -192,7 +192,7 @@
         <button id="close-modal-btn" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/10 text-white font-bold cursor-pointer">✕</button>
       </div>
       <div class="p-5">
-        <div class="w-full aspect-square max-h-56 mx-auto bg-[#7a7a7a] border-2 border-uguraBlack rounded-xl flex items-center justify-center p-3 overflow-hidden">
+        <div class="w-full aspect-square max-h-56 mx-auto bg-white border-2 border-uguraBlack rounded-xl flex items-center justify-center p-3 overflow-hidden">
           <div id="modal-svg-slot" class="w-full h-full flex items-center justify-center"></div>
         </div>
         <div id="modal-locked-view" class="mt-4 space-y-3">
@@ -201,7 +201,7 @@
             <p class="text-xs font-medium text-uguraBlack/90 mt-1 tracking-widest">???????????</p>
           </div>
           <form id="passcode-form" class="space-y-2.5">
-            <input type="text" id="passcode-input" autocomplete="off" placeholder="例: 4000" class="w-full bg-white border-2 border-uguraBlack rounded-xl px-3.5 py-3 text-center font-mono font-black text-base uppercase tracking-widest text-uguraBlack focus:outline-none focus:border-uguraRed">
+            <input type="text" id="passcode-input" autocomplete="off" placeholder="例: 0000" class="w-full bg-white border-2 border-uguraBlack rounded-xl px-3.5 py-3 text-center font-mono font-black text-base uppercase tracking-widest text-uguraBlack focus:outline-none focus:border-uguraRed">
             <p id="passcode-error" class="hidden text-center text-xs font-black text-white bg-uguraRed py-1.5 px-2 rounded-lg">コードが一致しません。もう一度確認しよう！</p>
             <button type="submit" class="w-full bg-uguraRed text-white font-black py-3.5 rounded-xl border-2 border-uguraBlack shadow-[3px_3px_0px_#111111] cursor-pointer text-sm tracking-wider uppercase">UNLOCK SPECIMEN / データを記録する</button>
           </form>
@@ -218,6 +218,7 @@
             </div>
           </div>
           <div class="bg-white border-2 border-uguraBlack rounded-xl p-3.5 shadow-[2px_2px_0px_#111111]">
+            <div class="text-[9px] font-black uppercase text-gray-500 mb-1">FIELD OBSERVATION / 生態メモ</div>
             <p id="modal-bio" class="text-sm font-bold text-uguraBlack leading-relaxed"></p>
           </div>
         </div>
@@ -232,7 +233,18 @@
         <h2 class="font-serifDisplay font-black text-2xl tracking-tight mt-0.5">OFFICIAL RESEARCH TEAM</h2>
       </div>
       <div class="p-5 text-center space-y-4 bg-[#f4f4f4]">
-        <p class="text-xs font-bold text-uguraBlack leading-relaxed">全7種のUGURA調査を完了し、<span class="text-uguraRed font-black">「正式研究チーム」</span>に認定されました。</p>
+        <p class="text-xs font-bold text-uguraBlack leading-relaxed">
+          おめでとうございます！全7種のUGURA調査を完了し、<br>
+          <span class="text-uguraRed font-black">「正式研究チーム」</span>に認定されました。
+        </p>
+        <div class="bg-white border-2 border-dashed border-uguraBlack rounded-xl p-3 text-left space-y-1">
+          <div class="text-[10px] font-black uppercase text-uguraRed">REWARD & AUTHENTICATION / 特典引換</div>
+          <p class="text-xs font-bold text-uguraBlack">この画面をバーカウンター／受付スタッフにご提示ください。</p>
+          <ul class="text-[11px] font-semibold text-uguraBlack/80 list-disc list-inside pt-1">
+            <li>「正式研究員認定証」贈呈</li>
+            <li>スペシャル補給ドリンク 1杯サービス</li>
+          </ul>
+        </div>
         <button id="close-cert-btn" class="w-full bg-uguraBlack text-white font-black py-3 rounded-xl text-xs tracking-widest uppercase cursor-pointer">CLOSE / 図鑑に戻る</button>
       </div>
     </div>
@@ -275,13 +287,55 @@
     const LOGO_CANDIDATES  = ['名称未設定のアートワーク (14).png', '1000069390.png', '1000069390.jpg'];
 
     const SPECIMENS = [
-      { id: 0, no: '000', status: 'active', name: 'HEYHEY', files: ['名称未設定のアートワーク (7).png', '1000069383.png'], djName: 'HEYHEY Studio', genre: 'ALL GENRE', passcodes: ['HEYHEY', '0000', 'STUDIO'], bio: 'HEYHEY Studioの地下に一番最初から棲みついていたオリジナルウグラ。' },
-      { id: 1, no: '01', status: 'active', name: 'DUB LOVE X', files: ['名称未設定のアートワーク (8).png', '1000069384.png'], djName: 'DJ #01', genre: 'HIP HOP / DUB / WORLD MUSIC', passcodes: ['4000'], bio: 'モコモコのパーマスタイルで頼れるリーダーウグラ。' },
-      { id: 2, no: '02', status: 'active', name: 'NANAE', files: ['名称未設定のアートワーク (9).png', '1000069385.png'], djName: 'DJ #02', genre: 'HOUSE / TECHNO / HIPHOP / SOUL / JAZZ', passcodes: ['7777'], bio: 'ネコ耳が特徴のウグラ。' },
-      { id: 3, no: '03', status: 'active', name: 'CHINYO', files: ['名称未設定のアートワーク (10).png', '1000069386.png'], djName: 'DJ #03', genre: 'COMING SOON', passcodes: ['CHINYO', '0003'], bio: '生態メモ準備中。' },
-      { id: 4, no: '04', status: 'active', name: 'YANUMOS', files: ['名称未設定のアートワーク (11).png', '1000069387.png'], djName: 'DJ #04', genre: 'DISCO / CHICAGO HOUSE', passcodes: ['0419'], bio: 'のりにのってる若手ウグラ。' },
-      { id: 5, no: '05', status: 'active', name: 'AKUTSU', files: ['名称未設定のアートワーク (12).png', '1000069388.png'], djName: 'DJ #05', genre: 'DANCE MUSIC', passcodes: ['0531'], bio: 'スペイン料理好きウグラ。' },
-      { id: 6, no: '06', status: 'active', name: '幽体離態', files: ['名称未設定のアートワーク (13).png', '1000069389.png'], djName: 'DJ #06', genre: 'POPS / PSYCHEDELIC / ACID FOLK', passcodes: ['0224'], bio: '圧倒的に頭がいいウグラ。' },
+      {
+        id: 0, no: '000', status: 'active', name: 'HEYHEY',
+        files: ['名称未設定のアートワーク (7).png', '1000069383.png'],
+        djName: 'HEYHEY Studio', genre: 'ALL GENRE',
+        passcodes: ['1229', 'HEYHEY', 'STUDIO'],
+        bio: 'HEYHEY Studioの地下に一番最初から棲みついていたオリジナルウグラ。のんびり寝そべって新米研究員を出迎える、図鑑の記念すべき第0号！'
+      },
+      {
+        id: 1, no: '01', status: 'active', name: 'DUB LOVE X',
+        files: ['名称未設定のアートワーク (8).png', '1000069384.png'],
+        djName: 'DJ #01', genre: 'HIP HOP / DUB / WORLD MUSIC',
+        passcodes: ['4000'],
+        bio: 'モコモコのパーマスタイルで頼れるリーダーウグラ。おうちではブルーマールのチワプー「ポム太」を溺愛している。'
+      },
+      {
+        id: 2, no: '02', status: 'active', name: 'NANAE',
+        files: ['名称未設定のアートワーク (9).png', '1000069385.png'],
+        djName: 'DJ #02', genre: 'HOUSE / TECHNO / HIPHOP / SOUL / JAZZ',
+        passcodes: ['7777'],
+        bio: 'ネコ耳が特徴のウグラ。今年ハマってたものは、ところてんとカモミールティー‼︎ここ最近は編み物している!'
+      },
+      {
+        id: 3, no: '03', status: 'active', name: 'CHINYO',
+        files: ['名称未設定のアートワーク (10).png', '1000069386.png'],
+        djName: 'DJ #03', genre: 'COMING SOON',
+        passcodes: ['CHINYO', '0003'],
+        bio: '生態メモ準備中（CHINYOさんからのお返事待ち！）'
+      },
+      {
+        id: 4, no: '04', status: 'active', name: 'YANUMOS',
+        files: ['名称未設定のアートワーク (11).png', '1000069387.png'],
+        djName: 'DJ #04', genre: 'DISCO / CHICAGO HOUSE',
+        passcodes: ['0419'],
+        bio: 'のりにのってる若手ウグラ。チャラ系だけど根は真面目。仕事好き、占いも好き、餅が嫌い!'
+      },
+      {
+        id: 5, no: '05', status: 'active', name: 'AKUTSU',
+        files: ['名称未設定のアートワーク (12).png', '1000069388.png'],
+        djName: 'DJ #05', genre: 'DANCE MUSIC',
+        passcodes: ['0531'],
+        bio: 'スペイン料理好きウグラ。最近デュエマにハマっており、毎週金曜友達と集まり朝までデュエルする。全ての花粉がNG。'
+      },
+      {
+        id: 6, no: '06', status: 'active', name: '幽体離態',
+        files: ['名称未設定のアートワーク (13).png', '1000069389.png'],
+        djName: 'DJ #06', genre: 'POPS / PSYCHEDELIC / ACID FOLK',
+        passcodes: ['0224'],
+        bio: '圧倒的に頭がいいウグラ。好きな数字は実家のカギの暗証番号らしい。でも実家はもう無いから探しても無駄だってさ！'
+      },
       ...Array.from({ length: 9 }, (_, idx) => ({ id: idx + 7, no: String(idx + 7).padStart(2, '0'), status: 'coming_soon', name: '未確認反応' }))
     ];
 
