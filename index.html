@@ -160,23 +160,16 @@
     <section class="px-4 mt-8">
       <details class="bg-[#737373] border border-uguraBlack/60 rounded-xl overflow-hidden">
         <summary class="px-4 py-3 text-xs font-bold text-uguraBlack cursor-pointer select-none flex items-center justify-between">
-          <span>🛠 主催者・動作確認用テストヒント（合言葉一覧）</span>
+          <span>⚙️ 調査データ管理</span>
           <span class="text-[10px] uppercase tracking-wider bg-uguraBlack/15 px-2 py-0.5 rounded">TAP</span>
         </summary>
-        <div class="px-4 pb-4 pt-1 text-xs text-uguraBlack space-y-2 border-t border-uguraBlack/20">
-          <ul class="space-y-1 font-mono text-[11px] bg-white/80 p-2.5 rounded-lg border border-uguraBlack/30">
-            <li><strong>No.000 (HEYHEY):</strong> <span class="text-uguraRed font-bold">1229</span> / <span class="text-uguraRed font-bold">HEYHEY</span></li>
-            <li><strong>No.01 (DUB LOVE X):</strong> <span class="text-uguraRed font-bold">4000</span></li>
-            <li><strong>No.02 (NANAE):</strong> <span class="text-uguraRed font-bold">7777</span></li>
-            <li><strong>No.03 (CHINYO):</strong> <span class="text-uguraRed font-bold">CHINYO</span> / <span class="text-uguraRed font-bold">0003</span></li>
-            <li><strong>No.04 (YANUMOS):</strong> <span class="text-uguraRed font-bold">0419</span></li>
-            <li><strong>No.05 (AKUTSU):</strong> <span class="text-uguraRed font-bold">0531</span></li>
-            <li><strong>No.06 (幽体離態):</strong> <span class="text-uguraRed font-bold">0224</span></li>
-          </ul>
-          <div class="flex gap-2 pt-1">
-            <button id="demo-unlock-all-btn" type="button" class="flex-1 bg-uguraBlack text-white text-[11px] font-bold py-2 px-3 rounded-lg cursor-pointer">全7体を一括テスト解放</button>
-            <button id="reset-progress-btn" type="button" class="bg-white text-uguraBlack border border-uguraBlack text-[11px] font-bold py-2 px-3 rounded-lg cursor-pointer">データリセット</button>
-          </div>
+        <div class="px-4 pb-4 pt-2 text-xs text-uguraBlack space-y-2 border-t border-uguraBlack/20">
+          <p class="text-[11px] leading-relaxed">
+            端末に保存されている調査記録を消して、見習い研究員（0/7）からやり直します。
+          </p>
+          <button id="reset-progress-btn" type="button" class="w-full bg-white text-uguraBlack border-2 border-uguraBlack text-xs font-black py-2.5 px-3 rounded-lg cursor-pointer hover:bg-gray-100">
+            データリセット
+          </button>
         </div>
       </details>
     </section>
@@ -508,13 +501,6 @@
       document.getElementById('close-cert-btn').addEventListener('click', () => {
         document.getElementById('cert-modal').classList.add('hidden');
         document.getElementById('cert-modal').classList.remove('flex');
-      });
-      document.getElementById('demo-unlock-all-btn').addEventListener('click', () => {
-        unlockedIds = [0, 1, 2, 3, 4, 5, 6];
-        saveProgress();
-        updateHeaderAndRank();
-        renderGrid();
-        showToast('全7体を一括解放しました！');
       });
       document.getElementById('reset-progress-btn').addEventListener('click', () => {
         unlockedIds = [];
