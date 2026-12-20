@@ -595,8 +595,9 @@
 
       if (isUnlocked) {
         document.getElementById('modal-status-tag').textContent = 'CAPTURED / 記録完了';
-        document.getElementById('modal-art-frame').className = 'w-full aspect-square max-h-56 mx-auto bg-white border-2 border-uguraBlack rounded-xl flex items-center justify-center p-3 relative overflow-hidden';
-        document.getElementById('modal-svg-slot').innerHTML = `<img src="${specimen.image}" data-alt="${specimen.altImage || ''}" alt="${specimen.name}" class="w-full h-full object-contain" onerror="if(this.dataset.alt){const n=this.dataset.alt;this.dataset.alt='';this.src=n;}else{this.outerHTML = createUguraSVG(${specimen.id}, false)}">`;
+        document.getElementById('modal-art-frame').className = 'w-full aspect-square max-h-56 mx-auto bg-white border-2 border-uguraBlack rounded-xl flex items-center justify-center p-5 relative overflow-hidden';
+        document.getElementById('modal-svg-slot').className = 'w-full h-full flex items-center justify-center overflow-hidden';
+        document.getElementById('modal-svg-slot').innerHTML = `<img src="${specimen.image}" data-alt="${specimen.altImage || ''}" alt="${specimen.name}" class="max-w-full max-h-full w-auto h-auto object-contain block" onerror="if(this.dataset.alt){const n=this.dataset.alt;this.dataset.alt='';this.src=n;}else{this.outerHTML = createUguraSVG(${specimen.id}, false)}">`;
 
         document.getElementById('modal-locked-view').classList.add('hidden');
         document.getElementById('modal-unlocked-view').classList.remove('hidden');
