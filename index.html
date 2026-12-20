@@ -99,7 +99,7 @@
         <div id="cover-mascot-container" class="w-52 h-52 sm:w-56 sm:h-56 my-0 -mb-6 flex flex-col items-center justify-center relative z-10">
           <img
             id="cover-mascot-img"
-            src="./名称未設定のアートワーク (6).png"
+            src="./名称未設定のアートワーク (6).png?v=2"
             data-alt="./1000069382.png"
             alt="UGURA Top Illustration"
             class="w-full h-full object-contain drop-shadow-md rounded-2xl"
@@ -315,7 +315,7 @@
         </p>
 
         <div class="w-40 h-40 mx-auto rounded-full bg-[#808080] border-4 border-uguraBlack shadow-inner flex flex-col items-center justify-center p-3 relative">
-          <div class="w-20 h-20" id="cert-badge-svg"></div>
+          <div class="w-28 h-16 flex items-center justify-center" id="cert-badge-svg"></div>
           <div class="text-[9px] font-black tracking-widest uppercase bg-uguraBlack text-white px-2 py-0.5 rounded-full mt-1">
             OFFICIAL MEMBER
           </div>
@@ -329,7 +329,6 @@
           </p>
           <ul class="text-[11px] font-semibold text-uguraBlack/80 list-disc list-inside pt-1">
             <li>「正式研究員認定証」贈呈</li>
-            <li>スペシャル補給ドリンク 1杯サービス</li>
           </ul>
         </div>
 
@@ -634,7 +633,15 @@
 
     function openCertModal() {
       const certModal = document.getElementById('cert-modal');
-      document.getElementById('cert-badge-svg').innerHTML = createUguraSVG(1, false);
+      document.getElementById('cert-badge-svg').innerHTML = `
+        <img
+          src="./名称未設定のアートワーク (14).png"
+          data-alt="./1000069390.png"
+          alt="UGURA ZUKAN LOGO"
+          class="w-full h-full object-contain drop-shadow-sm"
+          onerror="if(this.dataset.alt){const n=this.dataset.alt;this.dataset.alt='';this.src=n;}else{this.outerHTML = createUguraSVG(1, false);}"
+        >
+      `;
       certModal.classList.remove('hidden');
       certModal.classList.add('flex');
     }
@@ -650,14 +657,8 @@
       const coverUploadBox = document.getElementById('cover-upload-box');
       const coverImgInput = document.getElementById('cover-img-input');
 
-      try {
-        const savedCover = localStorage.getItem('ugura_custom_cover_img');
-        if (savedCover && coverImg) {
-          coverImg.src = savedCover;
-          coverImg.classList.remove('hidden');
-          if (coverUploadBox) coverUploadBox.classList.add('hidden');
-        }
-      } catch (e) {}
+      // GitHubの (6).png を優先表示するため、古いローカル保存データは使わない
+      try { localStorage.removeItem('ugura_custom_cover_img'); } catch (e) {}
 
       if (coverImgInput) {
         coverImgInput.addEventListener('change', (e) => {
